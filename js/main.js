@@ -81,21 +81,33 @@ document.addEventListener('DOMContentLoaded', () => {
     if (phoneText) phoneText.textContent = SITE_CONFIG.phone;
 
     const tgLink = document.getElementById('contact-telegram-link');
-    const tgText = document.getElementById('contact-telegram-text');
     const tgFooter = document.getElementById('footer-telegram-link');
-    if (tgLink) tgLink.href = SITE_CONFIG.telegramUrl;
-    if (tgText) tgText.textContent = SITE_CONFIG.telegramHandle;
-    if (tgFooter) tgFooter.href = SITE_CONFIG.telegramUrl;
+    if (SITE_CONFIG.showTelegram) {
+      const tgText = document.getElementById('contact-telegram-text');
+      if (tgLink) { tgLink.href = SITE_CONFIG.telegramUrl; tgLink.classList.remove('hidden'); }
+      if (tgText) tgText.textContent = SITE_CONFIG.telegramHandle;
+      if (tgFooter) { tgFooter.href = SITE_CONFIG.telegramUrl; tgFooter.classList.remove('hidden'); }
+    } else {
+      if (tgLink) tgLink.classList.add('hidden');
+      if (tgFooter) tgFooter.classList.add('hidden');
+    }
 
     const igLink = document.getElementById('contact-instagram-link');
-    const igText = document.getElementById('contact-instagram-text');
     const igFooter = document.getElementById('footer-instagram-link');
-    if (igLink) igLink.href = SITE_CONFIG.instagramUrl;
-    if (igText) igText.textContent = SITE_CONFIG.instagramHandle;
-    if (igFooter) igFooter.href = SITE_CONFIG.instagramUrl;
+    if (SITE_CONFIG.showInstagram) {
+      const igText = document.getElementById('contact-instagram-text');
+      if (igLink) { igLink.href = SITE_CONFIG.instagramUrl; igLink.classList.remove('hidden'); }
+      if (igText) igText.textContent = SITE_CONFIG.instagramHandle;
+      if (igFooter) { igFooter.href = SITE_CONFIG.instagramUrl; igFooter.classList.remove('hidden'); }
+    } else {
+      if (igLink) igLink.classList.add('hidden');
+      if (igFooter) igFooter.classList.add('hidden');
+    }
 
     const mapFrame = document.getElementById('map-iframe');
     if (mapFrame) mapFrame.src = `https://www.google.com/maps?q=${encodeURIComponent(SITE_CONFIG.mapQuery)}&output=embed`;
+    const mapOpenLink = document.getElementById('map-open-link');
+    if (mapOpenLink) mapOpenLink.href = SITE_CONFIG.mapLink;
   };
   applySiteConfig();
 
@@ -110,6 +122,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function iconMarkup(item) {
+    if (item.group === 'styles' && item.photo) {
+      return `<span class="sc-icon sc-icon-photo"><img src="${item.photo}" alt="${item.id}" onerror="this.parentElement.innerHTML='${STYLE_SVG[item.id].replace(/'/g, "\\'")}'"></span>`;
+    }
     if (item.group === 'styles') {
       return `<span class="sc-icon">${STYLE_SVG[item.id]}</span>`;
     }
@@ -127,7 +142,6 @@ document.addEventListener('DOMContentLoaded', () => {
         <span class="sc-name">${t(nameKey)}</span>
         <span class="sc-price">${fmtPrice(item.price)} so'm</span>
       </span>
-      <span class="sc-indicator"><i class="fa-solid fa-check"></i></span>
     `;
     return label;
   }
@@ -181,8 +195,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const card = document.createElement('div');
       card.className = 'style-card reveal visible';
       card.dataset.id = s.id;
+      const cardIcon = s.photo
+        ? `<div class="style-icon style-icon-photo"><img src="${s.photo}" alt="${s.id}" onerror="this.parentElement.innerHTML='<svg viewBox=\\'0 0 64 64\\' xmlns=\\'http://www.w3.org/2000/svg\\'>${STYLE_SVG[s.id].replace(/'/g, "\\'")}</svg>'"></div>`
+        : `<div class="style-icon"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${STYLE_SVG[s.id]}</svg></div>`;
       card.innerHTML = `
-        <div class="style-icon"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${STYLE_SVG[s.id]}</svg></div>
+        ${cardIcon}
         <h3>${t('styles.' + s.id + '.name')}</h3>
         <p>${t('styles.' + s.id + '.desc')}</p>
         <span class="style-price">${fmtPrice(s.price)} so'm</span>
@@ -224,6 +241,18 @@ document.addEventListener('DOMContentLoaded', () => {
   let modalStyleId = null;
   function openStyleModal(style) {
     modalStyleId = style.id;
+    const photoWrap = document.getElementById('modal-photo-wrap');
+    const photoEl = document.getElementById('modal-photo-el');
+    const iconWrap = document.getElementById('modal-icon-wrap');
+    if (style.photo) {
+      photoEl.src = style.photo;
+      photoEl.onerror = () => { photoWrap.classList.add('hidden'); iconWrap.classList.remove('hidden'); };
+      photoWrap.classList.remove('hidden');
+      iconWrap.classList.add('hidden');
+    } else {
+      photoWrap.classList.add('hidden');
+      iconWrap.classList.remove('hidden');
+    }
     document.getElementById('modal-icon-el').className = `fa-solid ${style.icon}`;
     document.getElementById('modal-name').textContent = t('styles.' + style.id + '.name');
     document.getElementById('modal-desc').textContent = t('styles.' + style.id + '.desc');
@@ -278,6 +307,59 @@ document.addEventListener('DOMContentLoaded', () => {
   maxDate.setDate(maxDate.getDate() + 30);
   dateInput.min = minDateStr;
   dateInput.max = maxDate.toISOString().split('T')[0];
+
+  /* ---------- Optional customer photo (camera or gallery) ---------- */
+  let selectedPhotoBase64 = null;
+  const photoEmptyEl = document.getElementById('photo-upload-empty');
+  const photoPreviewWrap = document.getElementById('photo-preview-wrap');
+  const photoPreviewImg = document.getElementById('photo-preview-img');
+  const photoRemoveBtn = document.getElementById('photo-remove-btn');
+  const photoInputCamera = document.getElementById('photo-input-camera');
+  const photoInputGallery = document.getElementById('photo-input-gallery');
+
+  function resizeImageFile(file, maxSize = 900, quality = 0.75) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Faylni o\'qib bo\'lmadi'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Rasmni ochib bo\'lmadi'));
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > height && width > maxSize) { height = Math.round(height * (maxSize / width)); width = maxSize; }
+          else if (height > maxSize) { width = Math.round(width * (maxSize / height)); height = maxSize; }
+          const canvas = document.createElement('canvas');
+          canvas.width = width; canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function handlePhotoFile(file) {
+    if (!file) return;
+    resizeImageFile(file)
+      .then((dataUrl) => {
+        selectedPhotoBase64 = dataUrl;
+        photoPreviewImg.src = dataUrl;
+        photoEmptyEl.classList.add('hidden');
+        photoPreviewWrap.classList.remove('hidden');
+      })
+      .catch(() => showToast("Rasmni yuklab bo'lmadi, boshqa rasm tanlang"));
+  }
+
+  if (photoInputCamera) photoInputCamera.addEventListener('change', (e) => handlePhotoFile(e.target.files[0]));
+  if (photoInputGallery) photoInputGallery.addEventListener('change', (e) => handlePhotoFile(e.target.files[0]));
+  if (photoRemoveBtn) photoRemoveBtn.addEventListener('click', () => {
+    selectedPhotoBase64 = null;
+    photoInputCamera.value = '';
+    photoInputGallery.value = '';
+    photoPreviewWrap.classList.add('hidden');
+    photoEmptyEl.classList.remove('hidden');
+  });
 
   function getBookings() {
     try { return JSON.parse(localStorage.getItem('usta_bookings') || '[]'); }
@@ -394,6 +476,7 @@ document.addEventListener('DOMContentLoaded', () => {
       serviceIds: mongoServiceIds,
       date,
       time: selectedTime,
+      photo: selectedPhotoBase64 || undefined,
     };
 
     let response, result;
@@ -435,6 +518,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     form.classList.add('hidden');
     successBox.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      successBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   });
 
   document.getElementById('new-booking-btn').addEventListener('click', () => {
@@ -447,6 +533,12 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('#service-checks .service-check-item').forEach(el => el.classList.remove('checked'));
     document.getElementById('total-row').classList.add('hidden');
     selectedTime = null;
+    // Photo state ham tozalanadi
+    selectedPhotoBase64 = null;
+    if (photoInputCamera) photoInputCamera.value = '';
+    if (photoInputGallery) photoInputGallery.value = '';
+    photoPreviewWrap.classList.add('hidden');
+    photoEmptyEl.classList.remove('hidden');
   });
 
   function formatDateHuman(dateStr) {

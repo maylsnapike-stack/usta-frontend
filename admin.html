@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — 4EVER One</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --bg:#0F0F0F; --surface:#161410; --surface2:#1D1A14;
+    --gold:#C8A96A; --golddim:#8C7550; --ivory:#F5F1E8; --grey:#8A8578;
+  }
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--ivory); font-family: 'Segoe UI', Arial, sans-serif;
+    margin:0; min-height:100vh;
+  }
+  .wrap{ max-width: 1000px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1{ font-size: 1.6rem; font-weight: 500; margin-bottom: 4px; }
+  .sub{ color: var(--grey); font-size: .85rem; margin-bottom: 28px; }
+  .card{ background: var(--surface); border: 1px solid rgba(140,117,80,.3); border-radius: 10px; padding: 24px; }
+  .login-card{ max-width: 380px; margin: 80px auto; }
+  label{ display:block; font-size:.8rem; color:var(--grey); margin-bottom:6px; margin-top:14px; }
+  input{
+    width:100%; padding: 10px 12px; border-radius:6px; border:1px solid rgba(140,117,80,.4);
+    background: var(--surface2); color: var(--ivory); font-size: .95rem;
+  }
+  button{ cursor:pointer; border:none; font-family:inherit; }
+  .btn-gold{
+    background: var(--gold); color:#161410; font-weight:600; padding: 11px 18px;
+    border-radius: 8px; font-size:.9rem; margin-top:20px; width:100%;
+  }
+  .btn-gold:hover{ background:#d8bb82; }
+  .top-actions{ display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px; flex-wrap:wrap; gap:12px; }
+  .btn-danger{
+    background: rgba(220,60,60,.15); color:#ff8080; border:1px solid rgba(220,60,60,.5);
+    padding: 9px 16px; border-radius: 8px; font-size:.82rem;
+  }
+  .btn-danger:hover{ background: rgba(220,60,60,.28); }
+  .btn-outline{
+    background:transparent; color: var(--ivory); border:1px solid rgba(140,117,80,.4);
+    padding: 9px 16px; border-radius: 8px; font-size:.82rem;
+  }
+  .btn-outline:hover{ border-color: var(--gold); }
+  .booking-row{
+    display:flex; gap:16px; align-items:flex-start; padding: 16px 0;
+    border-bottom: 1px solid rgba(140,117,80,.18);
+  }
+  .booking-row:last-child{ border-bottom:none; }
+  .booking-photo{ width:56px; height:56px; border-radius:8px; object-fit:cover; border:1px solid rgba(200,169,106,.4); flex-shrink:0; }
+  .booking-photo-empty{ width:56px; height:56px; border-radius:8px; background:var(--surface2); display:flex; align-items:center; justify-content:center; color:var(--grey); flex-shrink:0; }
+  .booking-info{ flex:1; min-width:0; }
+  .booking-name{ font-weight:600; font-size:.95rem; }
+  .booking-meta{ color:var(--grey); font-size:.8rem; margin-top:2px; line-height:1.5; }
+  .status-pill{
+    display:inline-block; font-size:.68rem; text-transform:uppercase; letter-spacing:.03em;
+    padding: 3px 9px; border-radius:999px; margin-top:6px;
+  }
+  .status-pending{ background: rgba(200,169,106,.15); color: var(--gold); }
+  .status-confirmed{ background: rgba(80,180,120,.15); color:#7fd99f; }
+  .status-completed{ background: rgba(120,140,220,.15); color:#a8b6f0; }
+  .status-cancelled{ background: rgba(140,140,140,.15); color:#999; }
+  .row-actions{ display:flex; flex-direction:column; gap:8px; flex-shrink:0; }
+  .row-actions button{
+    font-size:.75rem; padding:7px 12px; border-radius:6px; white-space:nowrap;
+    background:transparent; border:1px solid rgba(140,117,80,.4); color:var(--ivory);
+  }
+  .row-actions button:hover{ border-color: var(--gold); }
+  .row-actions .cancel-btn:hover{ border-color:#ffb020; color:#ffb020; }
+  .row-actions .delete-btn:hover{ border-color:#ff5050; color:#ff5050; }
+  .empty-msg{ text-align:center; color:var(--grey); padding: 40px 0; }
+  .error-msg{ color:#ff8080; font-size:.85rem; margin-top:14px; }
+  .hidden{ display:none !important; }
+  a.logout{ color:var(--grey); font-size:.8rem; text-decoration:underline; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div id="login-view" class="card login-card">
+    <h1 style="text-align:center">4EVER One — Admin</h1>
+    <p class="sub" style="text-align:center">Buyurtmalarni boshqarish paneli</p>
+    <form id="login-form">
+      <label>Login</label>
+      <input type="text" id="login-username" autocomplete="username" required>
+      <label>Parol</label>
+      <input type="password" id="login-password" autocomplete="current-password" required>
+      <button type="submit" class="btn-gold">Kirish</button>
+      <p id="login-error" class="error-msg hidden"></p>
+    </form>
+  </div>
+
+  <div id="panel-view" class="hidden">
+    <div class="top-actions">
+      <div>
+        <h1>Buyurtmalar</h1>
+        <p class="sub" style="margin-bottom:0">Jami: <span id="total-count">0</span> ta</p>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button id="refresh-btn" class="btn-outline"><i class="fa-solid fa-rotate"></i> Yangilash</button>
+        <button id="delete-all-btn" class="btn-danger"><i class="fa-solid fa-trash"></i> Barchasini o'chirish</button>
+        <a class="logout" id="logout-link">Chiqish</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="bookings-list"></div>
+      <p id="empty-msg" class="empty-msg hidden">Hozircha buyurtmalar yo'q.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const API_BASE_URL = 'https://usta-backend-1.onrender.com/api';
+  let token = sessionStorage.getItem('usta_admin_token') || '';
+
+  const loginView = document.getElementById('login-view');
+  const panelView = document.getElementById('panel-view');
+  const loginForm = document.getElementById('login-form');
+  const loginError = document.getElementById('login-error');
+  const bookingsList = document.getElementById('bookings-list');
+  const emptyMsg = document.getElementById('empty-msg');
+  const totalCountEl = document.getElementById('total-count');
+
+  function showPanel() {
+    loginView.classList.add('hidden');
+    panelView.classList.remove('hidden');
+    loadBookings();
+  }
+
+  if (token) showPanel();
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    loginError.classList.add('hidden');
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value;
+    try {
+      const res = await fetch(`${API_BASE_URL}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.message || 'Login yoki parol noto\'g\'ri');
+      token = json.data.token;
+      sessionStorage.setItem('usta_admin_token', token);
+      showPanel();
+    } catch (err) {
+      loginError.textContent = err.message;
+      loginError.classList.remove('hidden');
+    }
+  });
+
+  document.getElementById('logout-link').addEventListener('click', () => {
+    sessionStorage.removeItem('usta_admin_token');
+    token = '';
+    panelView.classList.add('hidden');
+    loginView.classList.remove('hidden');
+  });
+
+  const STATUS_LABEL = { pending: 'Kutilmoqda', confirmed: 'Tasdiqlangan', completed: 'Yakunlangan', cancelled: 'Bekor qilingan' };
+
+  async function loadBookings() {
+    bookingsList.innerHTML = '<p class="sub">Yuklanmoqda...</p>';
+    try {
+      const res = await fetch(`${API_BASE_URL}/admin/bookings?limit=100`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.status === 401) { handleUnauthorized(); return; }
+      const json = await res.json();
+      renderBookings(json.data || []);
+      totalCountEl.textContent = (json.pagination && json.pagination.total) || (json.data || []).length;
+    } catch (err) {
+      bookingsList.innerHTML = `<p class="error-msg">Yuklashda xato: ${err.message}</p>`;
+    }
+  }
+
+  function handleUnauthorized() {
+    sessionStorage.removeItem('usta_admin_token');
+    token = '';
+    panelView.classList.add('hidden');
+    loginView.classList.remove('hidden');
+    loginError.textContent = 'Sessiya tugadi, qaytadan kiring.';
+    loginError.classList.remove('hidden');
+  }
+
+  function renderBookings(bookings) {
+    bookingsList.innerHTML = '';
+    if (!bookings.length) { emptyMsg.classList.remove('hidden'); return; }
+    emptyMsg.classList.add('hidden');
+
+    bookings.forEach((b) => {
+      const row = document.createElement('div');
+      row.className = 'booking-row';
+
+      const serviceNames = b.decideInPerson
+        ? 'Joyida aniqlanadi'
+        : (b.services || []).map(s => s.nameUz).join(', ') || '—';
+
+      const photoHtml = b.photo
+        ? `<img class="booking-photo" src="${b.photo}" alt="mijoz">`
+        : `<div class="booking-photo-empty"><i class="fa-solid fa-user"></i></div>`;
+
+      const canCancel = b.status === 'pending' || b.status === 'confirmed';
+
+      row.innerHTML = `
+        ${photoHtml}
+        <div class="booking-info">
+          <div class="booking-name">${escapeHtml(b.firstName)} ${escapeHtml(b.lastName)}</div>
+          <div class="booking-meta">
+            📞 ${escapeHtml(b.phone)}<br>
+            💇 ${escapeHtml(serviceNames)}${b.total ? ' — ' + b.total.toLocaleString('fr-FR').replace(/,/g,' ') + " so'm" : ''}<br>
+            📆 ${escapeHtml(b.date)} · ⏰ ${escapeHtml(b.time)}
+          </div>
+          <span class="status-pill status-${b.status}">${STATUS_LABEL[b.status] || b.status}</span>
+        </div>
+        <div class="row-actions">
+          ${canCancel ? `<button class="cancel-btn" data-id="${b._id}"><i class="fa-solid fa-ban"></i> Bekor qilish</button>` : ''}
+          <button class="delete-btn" data-id="${b._id}"><i class="fa-solid fa-trash"></i> O'chirish</button>
+        </div>
+      `;
+      bookingsList.appendChild(row);
+    });
+
+    bookingsList.querySelectorAll('.cancel-btn').forEach(btn => {
+      btn.addEventListener('click', () => cancelBooking(btn.dataset.id));
+    });
+    bookingsList.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', () => deleteBooking(btn.dataset.id));
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+
+  async function cancelBooking(id) {
+    if (!confirm("Bu buyurtmani bekor qilmoqchimisiz? Vaqt boshqalarga qayta ochiladi.")) return;
+    try {
+      const res = await fetch(`${API_BASE_URL}/admin/bookings/${id}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ status: 'cancelled' }),
+      });
+      if (res.status === 401) { handleUnauthorized(); return; }
+      loadBookings();
+    } catch (err) {
+      alert('Xato: ' + err.message);
+    }
+  }
+
+  async function deleteBooking(id) {
+    if (!confirm("Bu buyurtmani butunlay o'chirmoqchimisiz? Bu amalni ortga qaytarib bo'lmaydi.")) return;
+    try {
+      const res = await fetch(`${API_BASE_URL}/admin/bookings/${id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.status === 401) { handleUnauthorized(); return; }
+      loadBookings();
+    } catch (err) {
+      alert('Xato: ' + err.message);
+    }
+  }
+
+  document.getElementById('refresh-btn').addEventListener('click', loadBookings);
+
+  document.getElementById('delete-all-btn').addEventListener('click', async () => {
+    if (!confirm("DIQQAT: Bu BARCHA buyurtmalarni (yangi va eskilarini) butunlay o'chiradi. Davom etasizmi?")) return;
+    if (!confirm("Ishonchingiz komilmi? Bu amalni ortga qaytarib bo'lmaydi.")) return;
+    try {
+      const res = await fetch(`${API_BASE_URL}/admin/bookings/all`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.status === 401) { handleUnauthorized(); return; }
+      const json = await res.json();
+      alert(json.message || "Barcha buyurtmalar o'chirildi");
+      loadBookings();
+    } catch (err) {
+      alert('Xato: ' + err.message);
+    }
+  });
+</script>
+</body>
+</html>

@@ -105,7 +105,7 @@
   <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full grid lg:grid-cols-12 gap-10 items-center pt-20">
     <div class="lg:col-span-7 reveal">
       <p class="font-mono text-xs tracking-[0.3em] text-gold uppercase mb-6" data-i18n="hero.eyebrow">— Erkaklar sartaroshxonasi</p>
-      <h1 class="font-display font-light text-[13vw] lg:text-[5.2vw] leading-[0.95] text-ivory mb-8">
+      <h1 class="font-display font-light text-[clamp(2.4rem,13vw,3.4rem)] lg:text-[clamp(3rem,5.2vw,5.5rem)] leading-[0.95] text-ivory mb-8">
         <span data-i18n="hero.title1">Har bir soch</span><br>
         <span class="text-gold italic" data-i18n="hero.title2">o'z ustasini</span><br>
         <span data-i18n="hero.title3">topadi.</span>
@@ -121,37 +121,10 @@
       </div>
     </div>
 
-    <div class="lg:col-span-5 relative reveal hidden lg:block" style="transition-delay:.15s">
-      <div class="razor-frame">
-        <svg viewBox="0 0 340 460" fill="none" xmlns="" class="w-full h-auto">
-          <rect x="0.5" y="0.5" width="339" height="459" rx="1" stroke="#8C7550" stroke-opacity="0.4"/>
-          <!-- Straight razor line art -->
-          <g stroke="#C8A96A" stroke-width="1.2" fill="none" stroke-linecap="round">
-            <path d="M60 210 L250 210 L280 195 L280 225 L250 210" />
-            <path d="M60 210 C 40 205, 35 195, 55 190 C 75 185, 70 205, 60 210 Z" />
-            <line x1="90" y1="205" x2="230" y2="205" stroke-opacity="0.5"/>
-            <line x1="90" y1="215" x2="230" y2="215" stroke-opacity="0.5"/>
-          </g>
-          <!-- Comb -->
-          <g stroke="#F5F1E8" stroke-opacity="0.55" stroke-width="1">
-            <line x1="90" y1="300" x2="250" y2="300"/>
-            <line x1="90" y1="312" x2="250" y2="312"/>
-            <line x1="95" y1="300" x2="95" y2="312"/>
-            <line x1="107" y1="300" x2="107" y2="312"/>
-            <line x1="119" y1="300" x2="119" y2="312"/>
-            <line x1="131" y1="300" x2="131" y2="312"/>
-            <line x1="143" y1="300" x2="143" y2="312"/>
-            <line x1="155" y1="300" x2="155" y2="312"/>
-            <line x1="167" y1="300" x2="167" y2="312"/>
-            <line x1="179" y1="300" x2="179" y2="312"/>
-            <line x1="191" y1="300" x2="191" y2="312"/>
-            <line x1="203" y1="300" x2="203" y2="312"/>
-            <line x1="215" y1="300" x2="215" y2="312"/>
-            <line x1="227" y1="300" x2="227" y2="312"/>
-            <line x1="239" y1="300" x2="239" y2="312"/>
-          </g>
-          <text x="170" y="380" text-anchor="middle" font-family="Space Mono" font-size="10" fill="#8A8578" letter-spacing="3">EST. TOSHKENT</text>
-        </svg>
+    <div class="lg:col-span-5 relative reveal order-first lg:order-none" style="transition-delay:.15s">
+      <div class="hero-photo-frame">
+        <img src="./images/barber-hero.png" alt="4EVER One — usta" class="hero-photo" loading="eager">
+        <p class="hero-photo-caption font-mono text-[10px] tracking-[0.3em] text-grey uppercase text-center">EST. TOSHKENT</p>
       </div>
     </div>
   </div>
@@ -197,18 +170,18 @@
       <div class="ticket-item" data-service="beard">
         <div class="ticket-icon" aria-hidden="true">🧔</div>
         <div class="ticket-info">
-          <p class="ticket-name" data-i18n="services.beard.name">Soqol dizayni</p>
+          <p class="ticket-name" data-i18n="services.beard.name">Soqol olish / dizayni</p>
           <p class="ticket-desc text-grey text-sm" data-i18n="services.beard.desc">Yuz shaklingizga mos soqol uslubi va mukammal shakllantirish.</p>
         </div>
         <div class="ticket-dots"></div>
         <a href="#booking" class="ticket-cta" data-i18n="services.cta">Band qilish</a>
       </div>
 
-      <div class="ticket-item" data-service="combo">
-        <div class="ticket-icon" aria-hidden="true">⭐</div>
+      <div class="ticket-item" data-service="wash">
+        <div class="ticket-icon" aria-hidden="true">💧</div>
         <div class="ticket-info">
-          <p class="ticket-name" data-i18n="services.combo.name">Premium to'plam</p>
-          <p class="ticket-desc text-grey text-sm" data-i18n="services.combo.desc">Soch turmagi, soqol dizayni va yuz parvarishi bir xizmatda.</p>
+          <p class="ticket-name" data-i18n="services.wash.name">Bosh yuvish</p>
+          <p class="ticket-desc text-grey text-sm" data-i18n="services.wash.desc">Professional shampun bilan bosh terisini tozalash va dam berish.</p>
         </div>
         <div class="ticket-dots"></div>
         <a href="#booking" class="ticket-cta" data-i18n="services.cta">Band qilish</a>
@@ -219,16 +192,6 @@
         <div class="ticket-info">
           <p class="ticket-name" data-i18n="services.kids.name">Yosh mehmonlar</p>
           <p class="ticket-desc text-grey text-sm" data-i18n="services.kids.desc">Yosh mehmonlar uchun zamonaviy, qulay va ehtiyotkor xizmat.</p>
-        </div>
-        <div class="ticket-dots"></div>
-        <a href="#booking" class="ticket-cta" data-i18n="services.cta">Band qilish</a>
-      </div>
-
-      <div class="ticket-item" data-service="royal">
-        <div class="ticket-icon" aria-hidden="true">👑</div>
-        <div class="ticket-info">
-          <p class="ticket-name" data-i18n="services.royal.name">Royal parvarish</p>
-          <p class="ticket-desc text-grey text-sm" data-i18n="services.royal.desc">Premium kesim, soqol uslubi, yuz parvarishi va issiq sochiq xizmati.</p>
         </div>
         <div class="ticket-dots"></div>
         <a href="#booking" class="ticket-cta" data-i18n="services.cta">Band qilish</a>
@@ -257,7 +220,8 @@
   <div class="modal-card relative w-full max-w-lg">
     <button id="modal-close" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-gold text-bg flex items-center justify-center text-lg"><i class="fa-solid fa-xmark"></i></button>
     <div class="p-8 lg:p-10">
-      <div class="modal-icon mb-6"><i id="modal-icon-el" class="fa-solid fa-scissors"></i></div>
+      <div id="modal-photo-wrap" class="modal-photo-wrap mb-6 hidden"><img id="modal-photo-el" src="" alt=""></div>
+      <div id="modal-icon-wrap" class="modal-icon mb-6"><i id="modal-icon-el" class="fa-solid fa-scissors"></i></div>
       <h3 id="modal-name" class="font-display text-3xl mb-2">—</h3>
       <p id="modal-desc" class="text-grey mb-6 leading-relaxed">—</p>
       <div class="grid grid-cols-2 gap-4 font-mono text-xs mb-6">
@@ -341,6 +305,31 @@
         </div>
       </div>
 
+      <div class="field mb-6">
+        <label data-i18n="booking.photo">Rasmingiz (ixtiyoriy)</label>
+        <p class="text-grey text-xs mb-3" data-i18n="booking.photo.hint">Usta sizni tanib olishi uchun kamera yoki galereyadan rasm yuklashingiz mumkin</p>
+
+        <div id="photo-upload-empty" class="photo-upload-buttons">
+          <label class="photo-upload-btn">
+            <i class="fa-solid fa-camera"></i>
+            <span data-i18n="booking.photo.camera">Kamera</span>
+            <input type="file" accept="image/*" capture="user" id="photo-input-camera" class="sr-only">
+          </label>
+          <label class="photo-upload-btn">
+            <i class="fa-solid fa-images"></i>
+            <span data-i18n="booking.photo.gallery">Galereya</span>
+            <input type="file" accept="image/*" id="photo-input-gallery" class="sr-only">
+          </label>
+        </div>
+
+        <div id="photo-preview-wrap" class="photo-preview-wrap hidden">
+          <img id="photo-preview-img" src="" alt="Preview">
+          <button type="button" id="photo-remove-btn" class="photo-remove-btn">
+            <i class="fa-solid fa-xmark"></i> <span data-i18n="booking.photo.remove">O'chirish</span>
+          </button>
+        </div>
+      </div>
+
       <button type="submit" class="btn-gold-fill w-full" data-i18n="booking.submit">Tasdiqlash</button>
       <p class="text-center text-grey text-xs mt-4 font-mono" data-i18n="booking.note">Tasdiqlangandan so'ng SMS/Telegram orqali xabar olasiz</p>
     </form>
@@ -379,7 +368,7 @@
       </p>
       <div class="grid grid-cols-3 gap-6 mt-10">
         <div>
-          <p class="font-display text-3xl text-gold">12+</p>
+          <p class="font-display text-3xl text-gold">35+</p>
           <p class="text-grey text-xs font-mono uppercase tracking-wide" data-i18n="about.stat1">yil tajriba</p>
         </div>
         <div>
@@ -430,6 +419,9 @@
 
     <div class="reveal map-frame">
       <iframe id="map-iframe" src="https://www.google.com/maps?q=Tashkent&output=embed" width="100%" height="100%" style="border:0; filter: grayscale(1) invert(0.92) contrast(0.85);" loading="lazy"></iframe>
+      <a id="map-open-link" href="#" target="_blank" rel="noopener" class="map-open-link">
+        <i class="fa-solid fa-location-arrow"></i> <span data-i18n="contact.maplink">Google Maps'da ochish</span>
+      </a>
     </div>
   </div>
 </section>
