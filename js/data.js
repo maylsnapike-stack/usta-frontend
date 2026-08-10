@@ -21,6 +21,11 @@ const STYLES = [
   { id: 'buzz', price: 25000, icon: 'fa-circle-dot', duration: 20, photo: 'images/styles/buzz.jpg' },
 ];
 
+// Ish vaqti va band qilish uchun vaqt oraliqlari (Aloqa bo'limidagi "09:00 - 22:30" bilan mos)
+const OPEN_HOUR = 9;      // ish boshlanish soati
+const CLOSE_HOUR = 22.5;  // ish tugash soati (22:30)
+const SLOT_STEP_MIN = 30; // har bir vaqt slotining uzunligi (daqiqa)
+
 const SITE_CONFIG = {
   name: '4EVER One',
   phone: '+998 97 447 24 80',

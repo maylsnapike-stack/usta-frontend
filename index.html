@@ -123,7 +123,14 @@
 
     <div class="lg:col-span-5 relative reveal order-first lg:order-none" style="transition-delay:.15s">
       <div class="hero-photo-frame">
-        <img src="./images/barber-hero.png" alt="4EVER One — usta" class="hero-photo" loading="eager">
+        <!--
+          RASM QO'SHISH UCHUN:
+          1) O'zingizning rasmingizni "images" papkasiga joylang (masalan: barber-hero.png)
+          2) Pastdagi <div class="hero-photo-placeholder">...</div> qatorini o'chirib,
+             o'rniga shuni yozing:
+             <img src="./images/barber-hero.png" alt="4EVER One — usta" class="hero-photo" loading="eager">
+        -->
+         <img src="./images/barber.png" alt="4EVER One — usta" class="hero-photo" loading="eager">
         <p class="hero-photo-caption font-mono text-[10px] tracking-[0.3em] text-grey uppercase text-center">EST. TOSHKENT</p>
       </div>
     </div>
@@ -307,7 +314,7 @@
 
       <div class="field mb-6">
         <label data-i18n="booking.photo">Rasmingiz (ixtiyoriy)</label>
-        <p class="text-grey text-xs mb-3" data-i18n="booking.photo.hint">Usta sizni tanib olishi uchun kamera yoki galereyadan rasm yuklashingiz mumkin</p>
+        <p class="text-grey text-xs mb-3" data-i18n="booking.photo.hint">Sizni tanib olishi uchun kamera yoki galereyadan rasm yuklashingiz mumkin</p>
 
         <div id="photo-upload-empty" class="photo-upload-buttons">
           <label class="photo-upload-btn">
@@ -331,7 +338,7 @@
       </div>
 
       <button type="submit" class="btn-gold-fill w-full" data-i18n="booking.submit">Tasdiqlash</button>
-      <p class="text-center text-grey text-xs mt-4 font-mono" data-i18n="booking.note">Tasdiqlangandan so'ng SMS/Telegram orqali xabar olasiz</p>
+      <p class="text-center text-grey text-xs mt-4 font-mono" data-i18n="booking.note">Tasdiqlangandan so'ng SMS/telefon orqali xabar olasiz</p>
     </form>
 
     <!-- Success state -->
@@ -339,7 +346,7 @@
       <div class="success-check"><i class="fa-solid fa-check"></i></div>
       <h3 class="font-display text-3xl mb-3" data-i18n="booking.success.title">Band qilindi!</h3>
       <p class="text-grey mb-1" id="success-summary"></p>
-      <p class="text-grey text-sm" data-i18n="booking.success.note">Sizni USTA'da kutamiz.</p>
+      <p class="text-grey text-sm" data-i18n="booking.success.note">Sizni 4EVER One'da kutamiz.</p>
       <button id="new-booking-btn" class="hero-secondary-link mt-6" data-i18n="booking.success.new">Yana bir uchrashuv belgilash</button>
     </div>
   </div>
@@ -355,14 +362,14 @@
         <div class="about-frame-inner">
           <i class="fa-solid fa-scissors text-6xl text-gold"></i>
         </div>
-        <p class="font-mono text-[10px] tracking-[0.3em] text-grey uppercase text-center mt-4" data-i18n="about.years">12 yillik tajriba</p>
+        <p class="font-mono text-[10px] tracking-[0.3em] text-grey uppercase text-center mt-4" data-i18n="about.years">35 yillik tajriba</p>
       </div>
     </div>
     <div class="lg:col-span-7 reveal">
       <p class="font-mono text-xs tracking-[0.3em] text-gold uppercase mb-4" data-i18n="about.eyebrow">Biz haqimizda</p>
       <h2 class="font-display text-4xl lg:text-5xl font-light mb-6" data-i18n="about.title">Har bir tafsilot muhim</h2>
       <p class="text-grey leading-relaxed mb-6" data-i18n="about.text">
-        USTA — bu shunchaki sartaroshxona emas, bu did va aniqlik maktabi. 12 yildan ortiq tajribaga ega ustalarimiz
+        4EVER One — bu shunchaki sartaroshxona emas, bu did va aniqlik maktabi. 12 yildan ortiq tajribaga ega ustalarimiz
         har bir mijozga individual yondashadi: yuz shakli, soch turi va uslub — barchasi hisobga olinadi.
         Klassik texnikalar zamonaviy tendensiyalar bilan uyg'unlashadi.
       </p>
@@ -376,7 +383,7 @@
           <p class="text-grey text-xs font-mono uppercase tracking-wide" data-i18n="about.stat2">mamnun mijoz</p>
         </div>
         <div>
-          <p class="font-display text-3xl text-gold">6</p>
+          <p class="font-display text-3xl text-gold">1</p>
           <p class="text-grey text-xs font-mono uppercase tracking-wide" data-i18n="about.stat3">professional usta</p>
         </div>
       </div>
@@ -396,29 +403,29 @@
       <div class="space-y-6">
         <a href="tel:+998901234567" id="contact-phone-link" class="contact-row">
           <i class="fa-solid fa-phone"></i>
-          <div><p class="text-grey text-xs font-mono uppercase" data-i18n="contact.phone">Telefon</p><p id="contact-phone-text">+998 90 123 45 67</p></div>
+          <div><p class="text-grey text-xs font-mono uppercase" data-i18n="contact.phone">Telefon</p><p id="contact-phone-text">+998 97 447 24 80</p></div>
         </a>
         <a href="https://t.me/ustabarber" id="contact-telegram-link" target="_blank" class="contact-row">
           <i class="fa-brands fa-telegram"></i>
-          <div><p class="text-grey text-xs font-mono uppercase" data-i18n="contact.telegram">Telegram</p><p id="contact-telegram-text">@ustabarber</p></div>
+          <div><p class="text-grey text-xs font-mono uppercase" data-i18n="contact.telegram">Telegram</p><p id="contact-telegram-text">@username/p></div>
         </a>
         <a href="https://instagram.com/ustabarber" id="contact-instagram-link" target="_blank" class="contact-row">
           <i class="fa-brands fa-instagram"></i>
-          <div><p class="text-grey text-xs font-mono uppercase" data-i18n="contact.instagram">Instagram</p><p id="contact-instagram-text">@ustabarber</p></div>
+          <div><p class="text-grey text-xs font-mono uppercase" data-i18n="contact.instagram">Instagram</p><p id="contact-instagram-text">@username</p></div>
         </a>
         <div class="contact-row">
           <i class="fa-solid fa-clock"></i>
-          <div><p class="text-grey text-xs font-mono uppercase" data-i18n="contact.hours">Ish vaqti</p><p data-i18n="contact.hoursval">Har kuni 09:00 – 21:00</p></div>
+          <div><p class="text-grey text-xs font-mono uppercase" data-i18n="contact.hours">Ish vaqti</p><p data-i18n="contact.hoursval">Har kuni 09:00 – 22:30</p></div>
         </div>
         <div class="contact-row">
           <i class="fa-solid fa-location-dot"></i>
-          <div><p class="text-grey text-xs font-mono uppercase" data-i18n="contact.address">Manzil</p><p data-i18n="contact.addressval">Toshkent sh., Chilonzor tumani</p></div>
+          <div><p class="text-grey text-xs font-mono uppercase" data-i18n="contact.address">Manzil</p><p data-i18n="contact.addressval">Toshkent viloyati, O‘rta Chirchiq tumani, Ko‘kmoyin MFY, Chegara ko‘chasi, 13-uy.</p></div>
         </div>
       </div>
     </div>
 
     <div class="reveal map-frame">
-      <iframe id="map-iframe" src="https://www.google.com/maps?q=Tashkent&output=embed" width="100%" height="100%" style="border:0; filter: grayscale(1) invert(0.92) contrast(0.85);" loading="lazy"></iframe>
+      <iframe id="map-iframe" src="https://maps.app.goo.gl/p6waxc5qBCFPaiiJ7" width="100%" height="100%" style="border:0; filter: grayscale(1) invert(0.92) contrast(0.85);" loading="lazy"></iframe>
       <a id="map-open-link" href="#" target="_blank" rel="noopener" class="map-open-link">
         <i class="fa-solid fa-location-arrow"></i> <span data-i18n="contact.maplink">Google Maps'da ochish</span>
       </a>
@@ -429,7 +436,7 @@
 <!-- FOOTER -->
 <footer class="border-t border-golddim/20 py-14">
   <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-    <a href="#home" class="font-display text-2xl"><span data-config="name">USTA</span><span class="text-gold">.</span></a>
+    <a href="#home" class="font-display text-2xl"><span data-config="name">4EVER One</span><span class="text-gold">.</span></a>
     <nav class="flex flex-wrap justify-center gap-8 text-sm text-grey">
       <a href="#home" class="hover:text-gold transition-colors" data-i18n="nav.home">Bosh sahifa</a>
       <a href="#services" class="hover:text-gold transition-colors" data-i18n="nav.services">Xizmatlar</a>
@@ -442,7 +449,7 @@
       <a href="https://instagram.com/ustabarber" id="footer-instagram-link" target="_blank" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
     </div>
   </div>
-  <p class="text-center text-grey text-xs font-mono mt-10" data-i18n="footer.copy">© 2026 USTA Barbershop. Barcha huquqlar himoyalangan.</p>
+  <p class="text-center text-grey text-xs font-mono mt-10" data-i18n="footer.copy">© 2026 4EVER One Barbershop. Barcha huquqlar himoyalangan.</p>
 </footer>
 
 <!-- Back to top -->

@@ -23,7 +23,7 @@
   label{ display:block; font-size:.8rem; color:var(--grey); margin-bottom:6px; margin-top:14px; }
   input{
     width:100%; padding: 10px 12px; border-radius:6px; border:1px solid rgba(140,117,80,.4);
-    background: var(--surface2); color: var(--ivory); font-size: .95rem;
+    background: var(--surface2); color: var(--ivory); font-size: 1rem;
   }
   button{ cursor:pointer; border:none; font-family:inherit; }
   .btn-gold{
@@ -72,6 +72,23 @@
   .error-msg{ color:#ff8080; font-size:.85rem; margin-top:14px; }
   .hidden{ display:none !important; }
   a.logout{ color:var(--grey); font-size:.8rem; text-decoration:underline; cursor:pointer; }
+
+  /* ---------- Mobile fine-tuning ---------- */
+  @media (max-width: 560px){
+    .wrap{ padding: 20px 14px 60px; }
+    .card{ padding: 16px; }
+    .top-actions{ flex-direction:column; align-items:flex-start; }
+    .top-actions > div:last-child{ width:100%; }
+    .top-actions > div:last-child button, .top-actions > div:last-child a{ flex:1; text-align:center; }
+    .booking-row{ flex-wrap: wrap; }
+    .booking-photo, .booking-photo-empty{ width:44px; height:44px; }
+    .booking-info{ flex-basis: calc(100% - 60px); }
+    .row-actions{ flex-direction:row; flex-basis:100%; margin-top:12px; }
+    .row-actions button{ flex:1; padding:10px 8px; }
+  }
+  @media (max-width: 400px){
+    .login-card{ margin: 40px auto; }
+  }
 </style>
 </head>
 <body>
