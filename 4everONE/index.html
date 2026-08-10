@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Barbershop</title>
+<meta name="description" content="USTA — zamonaviy va nafis erkaklar sartaroshxonasi. Onlayn band qiling, professional ustalar bilan tanishing.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: '#0F0F0F',
+          surface: '#161410',
+          surface2: '#1D1A14',
+          gold: '#C8A96A',
+          golddim: '#8C7550',
+          ivory: '#F5F1E8',
+          grey: '#8A8578',
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          body: ['Manrope', 'sans-serif'],
+          mono: ['Space Mono', 'monospace'],
+        },
+      },
+    },
+  }
+</script>
+
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="bg-bg text-ivory font-body antialiased">
+
+<!-- Preloader -->
+<div id="preloader">
+  <div class="preloader-mark" data-config="name">4EVER One</div>
+  <div class="preloader-line"><span></span></div>
+</div>
+
+<!-- Scroll progress -->
+<div id="scroll-progress"></div>
+
+<!-- Navbar -->
+<header id="navbar" class="fixed top-0 left-0 w-full z-40 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-20">
+    <a href="#home" class="font-display text-2xl tracking-wide text-ivory">
+      <span data-config="name">USTA</span><span class="text-gold">.</span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-10 font-body text-sm tracking-wide uppercase">
+      <a href="#home" class="nav-link" data-i18n="nav.home">Bosh sahifa</a>
+      <a href="#services" class="nav-link" data-i18n="nav.services">Xizmatlar</a>
+      <a href="#gallery" class="nav-link" data-i18n="nav.gallery">Uslublar</a>
+      <a href="#about" class="nav-link" data-i18n="nav.about">Biz haqimizda</a>
+      <a href="#contact" class="nav-link" data-i18n="nav.contact">Aloqa</a>
+    </nav>
+
+    <div class="hidden lg:flex items-center gap-5">
+      <div class="lang-switch flex items-center gap-1 font-mono text-xs">
+        <button class="lang-btn active" data-lang="uz">UZ</button>
+        <span class="text-golddim">/</span>
+        <button class="lang-btn" data-lang="ru">RU</button>
+      </div>
+      <a href="#booking" class="btn-gold" data-i18n="nav.book">Band qilish</a>
+    </div>
+
+    <button id="menu-toggle" class="lg:hidden text-ivory text-2xl">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="lg:hidden fixed inset-0 z-50 items-center justify-center gap-8 hidden">
+    <button id="menu-close" class="absolute top-7 right-6 text-2xl text-ivory"><i class="fa-solid fa-xmark"></i></button>
+    <a href="#home" class="mobile-link" data-i18n="nav.home">Bosh sahifa</a>
+    <a href="#services" class="mobile-link" data-i18n="nav.services">Xizmatlar</a>
+    <a href="#gallery" class="mobile-link" data-i18n="nav.gallery">Uslublar</a>
+    <a href="#about" class="mobile-link" data-i18n="nav.about">Biz haqimizda</a>
+    <a href="#contact" class="mobile-link" data-i18n="nav.contact">Aloqa</a>
+    <a href="#booking" class="btn-gold mt-4" data-i18n="nav.book">Band qilish</a>
+    <div class="lang-switch flex items-center gap-2 font-mono text-sm mt-6">
+      <button class="lang-btn active" data-lang="uz">UZ</button>
+      <span class="text-golddim">/</span>
+      <button class="lang-btn" data-lang="ru">RU</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+  <div class="hero-noise"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full grid lg:grid-cols-12 gap-10 items-center pt-20">
+    <div class="lg:col-span-7 reveal">
+      <p class="font-mono text-xs tracking-[0.3em] text-gold uppercase mb-6" data-i18n="hero.eyebrow">— Erkaklar sartaroshxonasi</p>
+      <h1 class="font-display font-light text-[clamp(2.4rem,13vw,3.4rem)] lg:text-[clamp(3rem,5.2vw,5.5rem)] leading-[0.95] text-ivory mb-8">
+        <span data-i18n="hero.title1">Har bir soch</span><br>
+        <span class="text-gold italic" data-i18n="hero.title2">o'z ustasini</span><br>
+        <span data-i18n="hero.title3">topadi.</span>
+      </h1>
+      <p class="text-grey text-base lg:text-lg max-w-md mb-10 leading-relaxed" data-i18n="hero.subtitle">
+        Aniqlik, tajriba va did — har bir tashrifda. Usta 4EVER One'da soch olish shunchaki xizmat emas, bu bir marosim.
+      </p>
+      <div class="flex items-center gap-6">
+        <a href="#booking" class="btn-gold-fill" data-i18n="hero.cta">Band qilish</a>
+        <a href="#services" class="hero-secondary-link" data-i18n="hero.secondary">
+          Xizmatlarni ko'rish <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 relative reveal order-first lg:order-none" style="transition-delay:.15s">
+      <div class="hero-photo-frame">
+        <!--
+          RASM QO'SHISH UCHUN:
+          1) O'zingizning rasmingizni "images" papkasiga joylang (masalan: barber-hero.png)
+          2) Pastdagi <div class="hero-photo-placeholder">...</div> qatorini o'chirib,
+             o'rniga shuni yozing:
+             <img src="./images/barber-hero.png" alt="4EVER One — usta" class="hero-photo" loading="eager">
+        -->
+         <img src="./images/barber.png" alt="4EVER One — usta" class="hero-photo" loading="eager">
+        <p class="hero-photo-caption font-mono text-[10px] tracking-[0.3em] text-grey uppercase text-center">EST. TOSHKENT</p>
+      </div>
+    </div>
+  </div>
+
+  <a href="#services" class="scroll-cue">
+    <span></span>
+    <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-grey mt-3" data-i18n="hero.scroll">Pastga aylantiring</p>
+  </a>
+</section>
+
+<!-- Stitch divider -->
+<div class="stitch-divider"></div>
+
+<!-- SERVICES -->
+<section id="services" class="py-28 lg:py-36">
+  <div class="max-w-5xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col items-center text-center mb-16 reveal">
+      <p class="font-mono text-xs tracking-[0.3em] text-gold uppercase mb-4" data-i18n="services.eyebrow">Bizning xizmatlar</p>
+      <h2 class="font-display text-4xl lg:text-5xl font-light" data-i18n="services.title">Xizmatlar</h2>
+    </div>
+
+    <div class="ticket-list reveal">
+      <div class="ticket-item" data-service="classic">
+        <div class="ticket-icon" aria-hidden="true">✂️</div>
+        <div class="ticket-info">
+          <p class="ticket-name" data-i18n="services.classic.name">Klassik soch olish</p>
+          <p class="ticket-desc text-grey text-sm" data-i18n="services.classic.desc">Aniq kesim va yuz shaklingizga mos klassik soch turmagi.</p>
+        </div>
+        <div class="ticket-dots"></div>
+        <a href="#booking" class="ticket-cta" data-i18n="services.cta">Band qilish</a>
+      </div>
+
+      <div class="ticket-item" data-service="fade">
+        <div class="ticket-icon" aria-hidden="true">🔥</div>
+        <div class="ticket-info">
+          <p class="ticket-name" data-i18n="services.fade.name">Fade / Skin Fade</p>
+          <p class="ticket-desc text-grey text-sm" data-i18n="services.fade.desc">Silliq o'tish texnikasi, aniq konturlar va yuz shaklingizga mos zamonaviy kesim.</p>
+        </div>
+        <div class="ticket-dots"></div>
+        <a href="#booking" class="ticket-cta" data-i18n="services.cta">Band qilish</a>
+      </div>
+
+      <div class="ticket-item" data-service="beard">
+        <div class="ticket-icon" aria-hidden="true">🧔</div>
+        <div class="ticket-info">
+          <p class="ticket-name" data-i18n="services.beard.name">Soqol olish / dizayni</p>
+          <p class="ticket-desc text-grey text-sm" data-i18n="services.beard.desc">Yuz shaklingizga mos soqol uslubi va mukammal shakllantirish.</p>
+        </div>
+        <div class="ticket-dots"></div>
+        <a href="#booking" class="ticket-cta" data-i18n="services.cta">Band qilish</a>
+      </div>
+
+      <div class="ticket-item" data-service="wash">
+        <div class="ticket-icon" aria-hidden="true">💧</div>
+        <div class="ticket-info">
+          <p class="ticket-name" data-i18n="services.wash.name">Bosh yuvish</p>
+          <p class="ticket-desc text-grey text-sm" data-i18n="services.wash.desc">Professional shampun bilan bosh terisini tozalash va dam berish.</p>
+        </div>
+        <div class="ticket-dots"></div>
+        <a href="#booking" class="ticket-cta" data-i18n="services.cta">Band qilish</a>
+      </div>
+
+      <div class="ticket-item" data-service="kids">
+        <div class="ticket-icon" aria-hidden="true">👦</div>
+        <div class="ticket-info">
+          <p class="ticket-name" data-i18n="services.kids.name">Yosh mehmonlar</p>
+          <p class="ticket-desc text-grey text-sm" data-i18n="services.kids.desc">Yosh mehmonlar uchun zamonaviy, qulay va ehtiyotkor xizmat.</p>
+        </div>
+        <div class="ticket-dots"></div>
+        <a href="#booking" class="ticket-cta" data-i18n="services.cta">Band qilish</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stitch-divider"></div>
+
+<!-- GALLERY / STYLES -->
+<section id="gallery" class="py-28 lg:py-36 bg-surface/40">
+  <div class="max-w-6xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col items-center text-center mb-16 reveal">
+      <p class="font-mono text-xs tracking-[0.3em] text-gold uppercase mb-4" data-i18n="gallery.eyebrow">Menyu</p>
+      <h2 class="font-display text-4xl lg:text-5xl font-light" data-i18n="gallery.title">Uslublar</h2>
+    </div>
+
+    <div id="style-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal"></div>
+  </div>
+</section>
+
+<!-- Style Modal -->
+<div id="style-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div class="modal-backdrop absolute inset-0"></div>
+  <div class="modal-card relative w-full max-w-lg">
+    <button id="modal-close" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-gold text-bg flex items-center justify-center text-lg"><i class="fa-solid fa-xmark"></i></button>
+    <div class="p-8 lg:p-10">
+      <div id="modal-photo-wrap" class="modal-photo-wrap mb-6 hidden"><img id="modal-photo-el" src="" alt=""></div>
+      <div id="modal-icon-wrap" class="modal-icon mb-6"><i id="modal-icon-el" class="fa-solid fa-scissors"></i></div>
+      <h3 id="modal-name" class="font-display text-3xl mb-2">—</h3>
+      <p id="modal-desc" class="text-grey mb-6 leading-relaxed">—</p>
+      <div class="grid grid-cols-2 gap-4 font-mono text-xs mb-6">
+        <div class="modal-stat">
+          <p class="text-golddim uppercase tracking-widest mb-1" data-i18n="modal.time">Vaqt</p>
+          <p id="modal-time" class="text-ivory text-sm">—</p>
+        </div>
+        <div class="modal-stat">
+          <p class="text-golddim uppercase tracking-widest mb-1" data-i18n="modal.price">Narx</p>
+          <p id="modal-price" class="text-ivory text-sm">—</p>
+        </div>
+        <div class="modal-stat">
+          <p class="text-golddim uppercase tracking-widest mb-1" data-i18n="modal.face">Yuz shakli</p>
+          <p id="modal-face" class="text-ivory text-sm">—</p>
+        </div>
+        <div class="modal-stat">
+          <p class="text-golddim uppercase tracking-widest mb-1" data-i18n="modal.care">Parvarish</p>
+          <p id="modal-care" class="text-ivory text-sm">—</p>
+        </div>
+      </div>
+      <a href="#booking" id="modal-book-btn" class="btn-gold-fill w-full text-center block" data-i18n="modal.book">Shu uslubga yozilish</a>
+    </div>
+  </div>
+</div>
+
+<div class="stitch-divider"></div>
+
+<!-- BOOKING -->
+<section id="booking" class="py-28 lg:py-36">
+  <div class="max-w-3xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col items-center text-center mb-16 reveal">
+      <p class="font-mono text-xs tracking-[0.3em] text-gold uppercase mb-4" data-i18n="booking.eyebrow">Uchrashuvni belgilang</p>
+      <h2 class="font-display text-4xl lg:text-5xl font-light" data-i18n="booking.title">Band qilish</h2>
+    </div>
+
+    <form id="booking-form" class="booking-form reveal">
+      <div class="grid sm:grid-cols-2 gap-5 mb-5">
+        <div class="field">
+          <label data-i18n="booking.firstname">Ism</label>
+          <input type="text" id="firstName" required minlength="2">
+          <span class="field-error" data-i18n="booking.error.name">Kamida 2 ta harf kiriting</span>
+        </div>
+        <div class="field">
+          <label data-i18n="booking.lastname">Familiya</label>
+          <input type="text" id="lastName" required minlength="2">
+          <span class="field-error" data-i18n="booking.error.name">Kamida 2 ta harf kiriting</span>
+        </div>
+      </div>
+
+      <div class="field mb-5">
+        <label data-i18n="booking.phone">Telefon raqam</label>
+        <input type="tel" id="phone" placeholder="+998 90 123 45 67" required>
+        <span class="field-error" data-i18n="booking.error.phone">To'g'ri raqam kiriting: +998 XX XXX XX XX</span>
+      </div>
+
+      <div class="field mb-5">
+        <label data-i18n="booking.service">Xizmat turi (bir nechtasini tanlashingiz mumkin)</label>
+        <div id="service-checks" class="service-checks"></div>
+
+        <label class="decide-later mt-4">
+          <input type="checkbox" id="decideInPerson">
+          <span data-i18n="booking.decideLater">Bilmayman, o'zim borganda aytaman</span>
+        </label>
+
+        <div id="total-row" class="total-row hidden">
+          <span data-i18n="booking.total">Jami</span>
+          <span id="total-price" class="font-mono text-gold">0 so'm</span>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5 mb-6">
+        <div class="field">
+          <label data-i18n="booking.date">Sana</label>
+          <input type="date" id="bookingDate" required>
+        </div>
+        <div class="field">
+          <label data-i18n="booking.time">Vaqt</label>
+          <div id="time-slots" class="time-slots">
+            <p class="text-grey text-xs font-mono" data-i18n="booking.pickdate">Avval sanani tanlang</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="field mb-6">
+        <label data-i18n="booking.photo">Rasmingiz (ixtiyoriy)</label>
+        <p class="text-grey text-xs mb-3" data-i18n="booking.photo.hint">Sizni tanib olishi uchun kamera yoki galereyadan rasm yuklashingiz mumkin</p>
+
+        <div id="photo-upload-empty" class="photo-upload-buttons">
+          <label class="photo-upload-btn">
+            <i class="fa-solid fa-camera"></i>
+            <span data-i18n="booking.photo.camera">Kamera</span>
+            <input type="file" accept="image/*" capture="user" id="photo-input-camera" class="sr-only">
+          </label>
+          <label class="photo-upload-btn">
+            <i class="fa-solid fa-images"></i>
+            <span data-i18n="booking.photo.gallery">Galereya</span>
+            <input type="file" accept="image/*" id="photo-input-gallery" class="sr-only">
+          </label>
+        </div>
+
+        <div id="photo-preview-wrap" class="photo-preview-wrap hidden">
+          <img id="photo-preview-img" src="" alt="Preview">
+          <button type="button" id="photo-remove-btn" class="photo-remove-btn">
+            <i class="fa-solid fa-xmark"></i> <span data-i18n="booking.photo.remove">O'chirish</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-gold-fill w-full" data-i18n="booking.submit">Tasdiqlash</button>
+      <p class="text-center text-grey text-xs mt-4 font-mono" data-i18n="booking.note">Tasdiqlangandan so'ng SMS/telefon orqali xabar olasiz</p>
+    </form>
+
+    <!-- Success state -->
+    <div id="booking-success" class="booking-success hidden">
+      <div class="success-check"><i class="fa-solid fa-check"></i></div>
+      <h3 class="font-display text-3xl mb-3" data-i18n="booking.success.title">Band qilindi!</h3>
+      <p class="text-grey mb-1" id="success-summary"></p>
+      <p class="text-grey text-sm" data-i18n="booking.success.note">Sizni 4EVER One'da kutamiz.</p>
+      <button id="new-booking-btn" class="hero-secondary-link mt-6" data-i18n="booking.success.new">Yana bir uchrashuv belgilash</button>
+    </div>
+  </div>
+</section>
+
+<div class="stitch-divider"></div>
+
+<!-- ABOUT -->
+<section id="about" class="py-28 lg:py-36 bg-surface/40">
+  <div class="max-w-6xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-14 items-center">
+    <div class="lg:col-span-5 reveal">
+      <div class="about-frame">
+        <div class="about-frame-inner">
+          <i class="fa-solid fa-scissors text-6xl text-gold"></i>
+        </div>
+        <p class="font-mono text-[10px] tracking-[0.3em] text-grey uppercase text-center mt-4" data-i18n="about.years">35 yillik tajriba</p>
+      </div>
+    </div>
+    <div class="lg:col-span-7 reveal">
+      <p class="font-mono text-xs tracking-[0.3em] text-gold uppercase mb-4" data-i18n="about.eyebrow">Biz haqimizda</p>
+      <h2 class="font-display text-4xl lg:text-5xl font-light mb-6" data-i18n="about.title">Har bir tafsilot muhim</h2>
+      <p class="text-grey leading-relaxed mb-6" data-i18n="about.text">
+        4EVER One — bu shunchaki sartaroshxona emas, bu did va aniqlik maktabi. 12 yildan ortiq tajribaga ega ustalarimiz
+        har bir mijozga individual yondashadi: yuz shakli, soch turi va uslub — barchasi hisobga olinadi.
+        Klassik texnikalar zamonaviy tendensiyalar bilan uyg'unlashadi.
+      </p>
+      <div class="grid grid-cols-3 gap-6 mt-10">
+        <div>
+          <p class="font-display text-3xl text-gold">35+</p>
+          <p class="text-grey text-xs font-mono uppercase tracking-wide" data-i18n="about.stat1">yil tajriba</p>
+        </div>
+        <div>
+          <p class="font-display text-3xl text-gold">4800+</p>
+          <p class="text-grey text-xs font-mono uppercase tracking-wide" data-i18n="about.stat2">mamnun mijoz</p>
+        </div>
+        <div>
+          <p class="font-display text-3xl text-gold">1</p>
+          <p class="text-grey text-xs font-mono uppercase tracking-wide" data-i18n="about.stat3">professional usta</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stitch-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="py-28 lg:py-36">
+  <div class="max-w-6xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-14">
+    <div class="reveal">
+      <p class="font-mono text-xs tracking-[0.3em] text-gold uppercase mb-4" data-i18n="contact.eyebrow">Bog'lanish</p>
+      <h2 class="font-display text-4xl lg:text-5xl font-light mb-8" data-i18n="contact.title">Biz bilan aloqa</h2>
+
+      <div class="space-y-6">
+        <a href="tel:+998901234567" id="contact-phone-link" class="contact-row">
+          <i class="fa-solid fa-phone"></i>
+          <div><p class="text-grey text-xs font-mono uppercase" data-i18n="contact.phone">Telefon</p><p id="contact-phone-text">+998 97 447 24 80</p></div>
+        </a>
+        <a href="https://t.me/ustabarber" id="contact-telegram-link" target="_blank" class="contact-row">
+          <i class="fa-brands fa-telegram"></i>
+          <div><p class="text-grey text-xs font-mono uppercase" data-i18n="contact.telegram">Telegram</p><p id="contact-telegram-text">@username/p></div>
+        </a>
+        <a href="https://instagram.com/ustabarber" id="contact-instagram-link" target="_blank" class="contact-row">
+          <i class="fa-brands fa-instagram"></i>
+          <div><p class="text-grey text-xs font-mono uppercase" data-i18n="contact.instagram">Instagram</p><p id="contact-instagram-text">@username</p></div>
+        </a>
+        <div class="contact-row">
+          <i class="fa-solid fa-clock"></i>
+          <div><p class="text-grey text-xs font-mono uppercase" data-i18n="contact.hours">Ish vaqti</p><p data-i18n="contact.hoursval">Har kuni 09:00 – 22:30</p></div>
+        </div>
+        <div class="contact-row">
+          <i class="fa-solid fa-location-dot"></i>
+          <div><p class="text-grey text-xs font-mono uppercase" data-i18n="contact.address">Manzil</p><p data-i18n="contact.addressval">Toshkent viloyati, O‘rta Chirchiq tumani, Ko‘kmoyin MFY, Chegara ko‘chasi, 13-uy.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal map-frame">
+      <iframe id="map-iframe" src="https://maps.app.goo.gl/p6waxc5qBCFPaiiJ7" width="100%" height="100%" style="border:0; filter: grayscale(1) invert(0.92) contrast(0.85);" loading="lazy"></iframe>
+      <a id="map-open-link" href="#" target="_blank" rel="noopener" class="map-open-link">
+        <i class="fa-solid fa-location-arrow"></i> <span data-i18n="contact.maplink">Google Maps'da ochish</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-golddim/20 py-14">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+    <a href="#home" class="font-display text-2xl"><span data-config="name">4EVER One</span><span class="text-gold">.</span></a>
+    <nav class="flex flex-wrap justify-center gap-8 text-sm text-grey">
+      <a href="#home" class="hover:text-gold transition-colors" data-i18n="nav.home">Bosh sahifa</a>
+      <a href="#services" class="hover:text-gold transition-colors" data-i18n="nav.services">Xizmatlar</a>
+      <a href="#gallery" class="hover:text-gold transition-colors" data-i18n="nav.gallery">Uslublar</a>
+      <a href="#about" class="hover:text-gold transition-colors" data-i18n="nav.about">Biz haqimizda</a>
+      <a href="#contact" class="hover:text-gold transition-colors" data-i18n="nav.contact">Aloqa</a>
+    </nav>
+    <div class="flex gap-4 text-lg">
+      <a href="https://t.me/ustabarber" id="footer-telegram-link" target="_blank" class="social-icon"><i class="fa-brands fa-telegram"></i></a>
+      <a href="https://instagram.com/ustabarber" id="footer-instagram-link" target="_blank" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+  </div>
+  <p class="text-center text-grey text-xs font-mono mt-10" data-i18n="footer.copy">© 2026 4EVER One Barbershop. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<!-- Back to top -->
+<button id="back-to-top" class="back-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script src="./js/i18n.js"></script>
+<script src="./js/data.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>
